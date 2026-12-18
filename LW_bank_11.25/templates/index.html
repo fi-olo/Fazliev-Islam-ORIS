@@ -5,20 +5,19 @@
 {% block content %}
 
 <form method="get" action="{{ url_for('index') }}">
-    <input type="text" name="q" value="{{ query }}" placeholder="Поиск по имени или карте">
-    <button type="submit">Найти</button>
-    {% if query %}
-        <a href="{{ url_for('index') }}">Сбросить</a>
-    {% endif %}
+  <input type="text" name="q" value="{{ query }}" placeholder="Поиск по имени/карте">
+  <input type="number" step="0.01" name="min_balance" value="{{ min_balance }}" placeholder="Баланс от">
+  <input type="number" step="0.01" name="max_balance" value="{{ max_balance }}" placeholder="Баланс до">
+  <select name="sort">
+    <option value="new" {% if sort_by == 'new' %}selected{% endif %}>Новые</option>
+    <option value="old" {% if sort_by == 'old' %}selected{% endif %}>Старые</option>
+    <option value="holder" {% if sort_by == 'holder' %}selected{% endif %}>По имени ↑</option>
+    <option value="holder_desc" {% if sort_by == 'holder_desc' %}selected{% endif %}>По имени ↓</option>
+    <option value="balance" {% if sort_by == 'balance' %}selected{% endif %}>Баланс ↑</option>
+    <option value="balance_desc" {% if sort_by == 'balance_desc' %}selected{% endif %}>Баланс ↓</option>
+  </select>
+  <button type="submit">Применить</button>
 </form>
-
-<p>
-    Сортировка:
-    <a href="{{ url_for('index', q=query, sort='balance') }}">по балансу ↑</a> |
-    <a href="{{ url_for('index', q=query, sort='balance_desc') }}">по балансу ↓</a> |
-    <a href="{{ url_for('index', q=query, sort='holder') }}">по имени</a>
-</p>
-
 <h2>Все аккаунты</h2>
 
 {% if accounts %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Authorization — Bank{% endblock %}
+
+{% block content %}
+<h2>Авторизоваться</h2>
+
+{% if errors %}
+    <ul class="error">
+        {% for e in errors %}
+            <li>{{ e }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<form method="POST">
+        <input type="email" name="email"
+               placeholder="Email"
+               value="{{ email or '' }}" required>
+
+        <input type="password" name="password"
+               placeholder="Пароль" required>
+
+        <button type="submit">Войти</button>
+    </form>
+
+
+{% endblock %}
